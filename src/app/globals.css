@@ -285,8 +285,54 @@ input::placeholder,
 textarea::placeholder { color: hsl(var(--muted-foreground)); }
 
 /* ═══════════════════════════════════════
-   MOBILE RESPONSIVE  ≤ 768px
+   RESPONSIVE GRID LAYOUTS
 ═══════════════════════════════════════ */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+}
+
+.test-cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.dashboard-charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  width: 100%;
+}
+
+.live-runner-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+}
+
+.report-kpi-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.report-details-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+}
+
+.test-case-form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+/* ═══════════════════════════════════════
+   MOBILE RESPONSIVE  ≤ 768px
+   ═══════════════════════════════════════ */
 @media (max-width: 768px) {
   .mobile-menu-btn {
     display: flex;
@@ -318,8 +364,14 @@ textarea::placeholder { color: hsl(var(--muted-foreground)); }
     grid-template-columns: repeat(2, 1fr) !important;
   }
 
-  .chart-grid > * {
+  .chart-grid > *,
+  .dashboard-charts-grid,
+  .live-runner-grid,
+  .report-kpi-grid,
+  .report-details-grid,
+  .test-case-form-grid {
     grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
   }
 
   .test-cases-grid {

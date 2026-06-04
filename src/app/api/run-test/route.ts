@@ -95,15 +95,39 @@ export async function GET(request: NextRequest) {
       const startTime = Date.now();
       let stepIndex = 0;
 
-      const runScreenshotsDir = path.join(process.cwd(), "public", "screenshots", "runs", run.id);
-      fs.mkdirSync(runScreenshotsDir, { recursive: true });
-
       const log = (msg: string) => {
         const timestamp = new Date().toLocaleTimeString();
         const formatted = `[${timestamp}] ${msg}\n`;
         logs += formatted;
         sendEvent("log", { message: formatted });
       };
+
+      if (process.env.VERCEL) {
+        log("[Error] Browser automation is not supported in Vercel Serverless Functions.");
+        log("Reason: Vercel's serverless environment lacks the required Chromium browser binaries and has a read-only filesystem (preventing screenshots).");
+        log("Solution: Run PromptQA locally (npm run dev) or deploy to a persistent host (Render, Railway, Fly.io, or any Node.js VPS) to execute test runs.");
+        
+        await db.testRun.update({
+          where: { id: run.id },
+          data: {
+            status: "FAILED",
+            logs: logs + "\nFailed: Vercel environment limitations.",
+            duration: 0,
+            steps: [],
+          },
+        });
+        sendEvent("done", {
+          status: "FAILED",
+          duration: 0,
+          logs,
+          steps: [],
+        });
+        controller.close();
+        return;
+      }
+
+      const runScreenshotsDir = path.join(process.cwd(), "public", "screenshots", "runs", run.id);
+      fs.mkdirSync(runScreenshotsDir, { recursive: true });
 
       const takeScreenshot = async (page: any, description: string) => {
         try {

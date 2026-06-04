@@ -89,7 +89,7 @@ export default function ReportDetails({ report }: ReportDetailsProps) {
       </div>
 
       {/* Meta Cards Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr 1fr", gap: "1.5rem" }}>
+      <div className="report-kpi-grid">
         {/* Test case info */}
         <div className="glass" style={{ padding: "1.5rem", borderRadius: "var(--radius)" }}>
           <span style={{ fontSize: "0.75rem", color: "hsl(var(--muted-foreground))", fontWeight: 600 }}>Test Case</span>
@@ -136,7 +136,7 @@ export default function ReportDetails({ report }: ReportDetailsProps) {
       </div>
 
       {/* Main Content: Left Steps Tracker, Right Image Explorer */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: "2rem" }} className="print-grid-layout">
+      <div className="report-details-grid print-grid-layout">
         {/* Steps Audit Log */}
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <h3 style={{ fontSize: "1.05rem", fontWeight: 600 }}>Execution Trace Log</h3>

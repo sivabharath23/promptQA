@@ -138,7 +138,7 @@ export default function TestCaseForm({ initialData }: TestCaseFormProps) {
         </button>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "2rem" }}>
+      <div className="test-case-form-grid">
         {/* Left Side: Inputs and Editor */}
         <div className="glass" style={{ padding: "2rem", borderRadius: "var(--radius)", display: "flex", flexDirection: "column", gap: "1.5rem" }}>
           {/* Test Case Details */}

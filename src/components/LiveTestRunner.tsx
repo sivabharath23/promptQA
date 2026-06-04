@@ -228,7 +228,7 @@ export default function LiveTestRunner({ testCase }: LiveTestRunnerProps) {
       </div>
 
       {/* Main Grid: Left Virtual Browser Viewport, Right Tracker & Logs */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: "2rem" }}>
+      <div className="live-runner-grid">
         {/* Left Side: Virtual Browser Viewport */}
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
           <h3 style={{ fontSize: "1.05rem", fontWeight: 600, display: "flex", alignItems: "center", gap: "0.5rem" }}>

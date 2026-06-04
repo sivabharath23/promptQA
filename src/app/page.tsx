@@ -160,7 +160,7 @@ export default async function DashboardPage() {
       </div>
 
       {/* KPI Cards Grid */}
-      <div className="kpi-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "0.85rem" }}>
+      <div className="kpi-grid">
         {/* Card 1 */}
         <div className="glass" style={{ padding: "1rem", borderRadius: "var(--radius)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.5rem" }}>

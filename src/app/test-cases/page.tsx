@@ -64,7 +64,7 @@ export default async function TestCasesPage() {
 
       {/* Grid List */}
       {testCases.length > 0 ? (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: "0.85rem" }}>
+        <div className="test-cases-grid">
           {testCases.map((testCase) => {
             const lastRun = testCase.runs[0];
             return (

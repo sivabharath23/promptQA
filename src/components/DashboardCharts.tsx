@@ -12,7 +12,7 @@ export default function DashboardCharts({ historyData, pieData }: DashboardChart
   const hasPie = pieData.some(d => d.value > 0);
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: "2rem", width: "100%" }}>
+    <div className="dashboard-charts-grid">
       {/* Activity Chart */}
       <div className="glass" style={{
         padding: "1.5rem",
