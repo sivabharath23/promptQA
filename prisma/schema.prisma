@@ -1,0 +1,45 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  password  String
+  name      String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  testCases TestCase[]
+  testRuns  TestRun[]
+}
+
+model TestCase {
+  id          String    @id @default(uuid())
+  name        String
+  description String?
+  mode        String    // "PROMPT" or "SCRIPT"
+  content     String    // The steps or the raw script code
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  runs        TestRun[]
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model TestRun {
+  id         String     @id @default(uuid())
+  testCaseId String
+  testCase   TestCase   @relation(fields: [testCaseId], references: [id], onDelete: Cascade)
+  status     String     // "PASSED", "FAILED", "RUNNING"
+  logs       String     // Combined standard logs
+  startedAt  DateTime   @default(now())
+  duration   Int?       // Duration in milliseconds
+  steps      Json       // Array of steps: { description: string, status: string, screenshotUrl?: string, error?: string }
+  userId     String?
+  user       User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
