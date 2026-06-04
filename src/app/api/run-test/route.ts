@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { db } from "@/lib/db";
 import { chromium } from "playwright";
+import { getCurrentUser } from "@/lib/auth";
 import fs from "fs";
 import path from "path";
 
@@ -66,6 +67,9 @@ export async function GET(request: NextRequest) {
     return new Response("Test case not found", { status: 404 });
   }
 
+  const user = await getCurrentUser();
+  const userId = user?.id || null;
+
   // Create test run record in DB
   const run = await db.testRun.create({
     data: {
@@ -73,6 +77,7 @@ export async function GET(request: NextRequest) {
       status: "RUNNING",
       logs: "Initializing execution environment...\n",
       steps: [],
+      userId: userId,
     },
   });
 

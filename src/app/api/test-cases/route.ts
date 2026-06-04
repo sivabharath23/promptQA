@@ -1,8 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth";
 
 export async function POST(request: NextRequest) {
   try {
+    const user = await getCurrentUser();
+    const userId = user?.id || null;
+
     const { name, description, mode, content } = await request.json();
     
     if (!name || !mode || !content) {
@@ -15,6 +19,7 @@ export async function POST(request: NextRequest) {
         description,
         mode,
         content,
+        userId,
       },
     });
 
